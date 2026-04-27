@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Gesti\u00f3n de Inventarios</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="navbar">
+        <div class="navbar-brand">📦 Sistema de Gesti\u00f3n de Inventarios</div>
+        <div class="navbar-menu">
+            <button onclick="logout()" class="btn-logout">Cerrar Sesi\u00f3n</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="sidebar">
+            <nav class="menu">
+                <button class="menu-item active" onclick="mostrarSeccion('dashboard')" id="menu-dashboard">
+                    \u1f4ca Dashboard
+                </button>
+                <button class="menu-item" onclick="mostrarSeccion('proveedores')" id="menu-proveedores">
+                    \ud83c\udfd7\ufe0f Proveedores
+                </button>
+                <button class="menu-item" onclick="mostrarSeccion('productos')" id="menu-productos">
+                    \ud83d\udccb Productos
+                </button>
+                <button class="menu-item" onclick="mostrarSeccion('clientes')" id="menu-clientes">
+                    \ud83d\udc65 Clientes
+                </button>
+                <button class="menu-item" onclick="mostrarSeccion('pedidos')" id="menu-pedidos">
+                    \ud83d\ude9b Pedidos
+                </button>
+                <button class="menu-item" onclick="mostrarSeccion('entregas')" id="menu-entregas">
+                    \ud83d\udea6 Entregas
+                </button>
+            </nav>
+        </div>
+
+        <div class="main-content">
+            <!-- Dashboard -->
+            <div id="section-dashboard" class="section active">
+                <h2>Dashboard</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">📦</div>
+                        <div class="stat-content">
+                            <div class="stat-label">Productos</div>
+                            <div class="stat-value" id="stat-productos">0</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">\ud83d\udccb</div>
+                        <div class="stat-content">
+                            <div class="stat-label">Pedidos</div>
+                            <div class="stat-value" id="stat-pedidos">0</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">\ud83d\udc65</div>
+                        <div class="stat-content">
+                            <div class="stat-label">Clientes</div>
+                            <div class="stat-value" id="stat-clientes">0</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">\ud83c\udfd7\ufe0f</div>
+                        <div class="stat-content">
+                            <div class="stat-label">Proveedores</div>
+                            <div class="stat-value" id="stat-proveedores">0</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="dashboard-info">
+                    <p>Bienvenido al Sistema de Gesti\u00f3n de Inventarios para Emprendimientos Locales</p>
+                    <p>Selecciona una opci\u00f3n del men\u00fa lateral para comenzar</p>
+                </div>
+            </div>
+
+            <!-- Proveedores -->
+            <div id="section-proveedores" class="section">
+                <h2>Gesti\u00f3n de Proveedores</h2>
+                <button class="btn-primary" onclick="abrirFormularioProveedor()">+ Nuevo Proveedor</button>
+                <div id="proveedores-list" class="table-container"></div>
+            </div>
+
+            <!-- Productos -->
+            <div id="section-productos" class="section">
+                <h2>Gesti\u00f3n de Productos</h2>
+                <button class="btn-primary" onclick="abrirFormularioProducto()">+ Nuevo Producto</button>
+                <div id="productos-list" class="table-container"></div>
+            </div>
+
+            <!-- Clientes -->
+            <div id="section-clientes" class="section">
+                <h2>Gesti\u00f3n de Clientes</h2>
+                <button class="btn-primary" onclick="abrirFormularioCliente()">+ Nuevo Cliente</button>
+                <div id="clientes-list" class="table-container"></div>
+            </div>
+
+            <!-- Pedidos -->
+            <div id="section-pedidos" class="section">
+                <h2>Gesti\u00f3n de Pedidos</h2>
+                <button class="btn-primary" onclick="abrirFormularioPedido()">+ Nuevo Pedido</button>
+                <div id="pedidos-list" class="table-container"></div>
+            </div>
+
+            <!-- Entregas -->
+            <div id="section-entregas" class="section">
+                <h2>Historial de Entregas</h2>
+                <div id="entregas-list" class="table-container"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Formularios -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="cerrarModal()">&times;</span>
+            <h3 id="modal-title">T\u00edtulo</h3>
+            <form id="modal-form" onsubmit="guardarFormulario(event)">
+                <div id="modal-body"></div>
+                <button type="submit" class="btn-primary">Guardar</button>
+                <button type="button" class="btn-secondary" onclick="cerrarModal()">Cancelar</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

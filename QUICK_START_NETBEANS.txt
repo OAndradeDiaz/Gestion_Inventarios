@@ -1,0 +1,129 @@
+# ⚡ GUÍA RÁPIDA - EJECUTAR EN NETBEANS (3 PASOS)
+
+## 🎯 EJECUCIÓN RÁPIDA
+
+### **PASO 1: Abre NetBeans y el Proyecto**
+```
+File → Open Project
+  ↓
+C:\Users\EQUIPO\Documents\NetBeansProjects\GestionInventarios
+  ↓
+Click: Open Project
+  ↓
+Espera 1-2 minutos a que indexe
+```
+
+### **PASO 2: Compila**
+```
+Click derecho en el proyecto
+  ↓
+Clean
+  ↓
+Build
+  ↓
+Espera a ver: "BUILD SUCCESS"
+```
+
+### **PASO 3: Ejecuta**
+```
+Click derecho en el proyecto
+  ↓
+Run
+O presiona: F6
+  ↓
+Espera a que se abra el navegador
+```
+
+### **¡LISTO!**
+```
+Verás: http://localhost:8080/GestionInventarios/
+Usa: admin / 123456
+```
+
+---
+
+## ✅ VERIFICACIÓN PREVIA (5 MINUTOS)
+
+Antes de ejecutar, verifica esto en PowerShell:
+
+```powershell
+# 1. Java 21
+java -version
+
+# Resultado esperado:
+# openjdk version "21" 2023-09-19
+
+# 2. Maven
+mvn -version
+
+# Resultado esperado:
+# Apache Maven 3.9.x
+
+# 3. MySQL corriendo
+Get-Service -Name "MySQL80" | Select-Object Status
+
+# Resultado esperado:
+# Status
+# ------
+# Running
+
+# 4. BD existe
+mysql -u root -p -e "SHOW DATABASES;"
+
+# Debes ver: gestioninventarios
+```
+
+---
+
+## 🔴 ERRORES Y SOLUCIONES RÁPIDAS
+
+| Error | Solución |
+|-------|----------|
+| "Cannot connect to database" | `net start MySQL80` |
+| "Port 8080 already in use" | `netstat -ano \| findstr :8080` y `taskkill /PID ...` |
+| "BUILD FAILURE" | `mvn clean install -U` |
+| "Tomcat not starting" | Tools → Servers → Add Server (Tomcat 10) |
+
+---
+
+## 📱 DESPUÉS DE EJECUTAR
+
+### URLs disponibles:
+```
+Login:     http://localhost:8080/GestionInventarios/
+Dashboard: http://localhost:8080/GestionInventarios/dashboard.html
+API:       http://localhost:8080/GestionInventarios/api/productos
+```
+
+### Credenciales:
+```
+Usuario: admin
+Contraseña: 123456
+```
+
+---
+
+## ⚙️ CONFIGURACIÓN LISTA
+
+✅ **Java 21** configurado  
+✅ **persistence.xml** apuntando a `gestioninventarios`  
+✅ **web.xml** con rutas REST  
+✅ **context.xml** optimizado para Tomcat  
+✅ **nb-configuration.xml** actualizado  
+✅ **Todas las clases** creadas y conectadas  
+
+---
+
+## 🚀 ¡A DESARROLLAR!
+
+El proyecto está **100% listo**. Solo necesitas:
+
+1. Abrir NetBeans
+2. Abrir el proyecto
+3. Presionar **F6**
+
+¡Eso es todo! ✨
+
+---
+
+**Para guía detallada:** Lee `NETBEANS_EJECUCION.md`

@@ -1,0 +1,284 @@
+# 🚀 INSTRUCCIONES INICIALES - PROYECTO GESTIONINVENTARIOS
+
+**IMPORTANTE:** Lee esto primero
+
+---
+
+## 📝 RESUMEN DEL PROYECTO
+
+Este proyecto es un **Sistema de Gestión de Inventarios Web Completo** desarrollado en:
+- ✅ **Backend:** Java 21 + Jakarta EE 10 + Hibernate
+- ✅ **Frontend:** HTML5 + CSS3 + JavaScript (Fetch API)
+- ✅ **BD:** MySQL 8.0+ 
+- ✅ **Servidor:** Tomcat 10+
+
+---
+
+## ⚡ INICIO RÁPIDO (5 MINUTOS)
+
+### 1. **Ejecutar el Script SQL**
+```bash
+# Abre MySQL y ejecuta:
+mysql -u root -p < database_setup.sql
+```
+
+### 2. **Configurar persistence.xml**
+Edita: `src/main/resources/META-INF/persistence.xml`
+```xml
+<!-- Actualiza con tus credenciales MySQL -->
+<property name="jakarta.persistence.jdbc.user" value="root"/>
+<property name="jakarta.persistence.jdbc.password" value="tu_contraseña"/>
+```
+
+### 3. **Compilar**
+```bash
+mvn clean install
+```
+
+### 4. **Desplegar**
+En NetBeans: Presiona **F6** (Run Project)
+
+### 5. **Acceder**
+```
+http://localhost:8080/GestionInventarios/
+Usuario: admin
+Contraseña: 123456
+```
+
+---
+
+## 📚 DOCUMENTACIÓN DISPONIBLE
+
+Después de leer esto, lee en este orden:
+
+1. **INICIO_RAPIDO.md** ← Guía de instalación detallada
+2. **README.md** ← Descripción completa del sistema
+3. **ARQUITECTURA.md** ← Cómo está estructurado internamente
+4. **ESTRUCTURA_PROYECTO.txt** ← Mapa de carpetas y archivos
+5. **CHECKLIST_VERIFICACION.md** ← Para verificar que todo funciona
+
+---
+
+## 🎯 ¿QUÉ PUEDO HACER CON ESTE SISTEMA?
+
+### ✅ Gestión de Proveedores
+- Registrar proveedores
+- Actualizar datos
+- Eliminar proveedores
+
+### ✅ Gestión de Productos
+- Crear productos (asignar proveedor)
+- Ver productos por proveedor
+- Ver productos con bajo stock
+- Actualizar información
+
+### ✅ Gestión de Clientes
+- Registrar clientes
+- Actualizar información
+- Eliminar clientes
+
+### ✅ Gestión de Pedidos (Característica Principal)
+- Crear pedidos para clientes
+- Agregar múltiples productos
+- **El stock se actualiza automáticamente** ✓
+- Cambiar estado del pedido
+- Eliminar pedidos
+
+### ✅ Historial de Entregas
+- Registrar entregas
+- Ver historial por cliente ✓ (Requisito importante)
+- Ver historial por estado
+
+---
+
+## 🏗️ ESTRUCTURA DEL PROYECTO
+
+```
+GestionInventarios/
+├── src/main/java/
+│   └── com/mycompany/gestioninventario/
+│       ├── model/entity/       → 6 Entidades JPA
+│       ├── DAO/                → Acceso a datos
+│       ├── service/            → Lógica de negocio
+│       └── controller/         → Endpoints REST
+├── src/main/webapp/
+│   ├── index.html              → Login
+│   ├── dashboard.html          → Panel principal
+│   ├── css/styles.css          → Estilos
+│   └── js/                     → JavaScript (Fetch API)
+├── database_setup.sql          → Crear BD
+├── pom.xml                     → Dependencias
+└── README.md                   → Documentación
+```
+
+---
+
+## 📡 ENDPOINTS REST PRINCIPALES
+
+| Operación | Endpoint | Método |
+|-----------|----------|--------|
+| Obtener productos | `/api/productos` | GET |
+| Crear producto | `/api/productos` | POST |
+| Crear pedido | `/api/pedidos` | POST |
+| Crear detalle (+ stock) | `/api/detalles-pedido` | POST |
+| Entregas por cliente | `/api/historial-entregas/cliente/{id}` | GET |
+
+---
+
+## 🔄 FLUJO TÍPICO DE USO
+
+```
+1. Crear Proveedores (Proveedor A, Proveedor B)
+   ↓
+2. Crear Productos (asignar a proveedores)
+   ↓
+3. Crear Clientes
+   ↓
+4. Crear Pedido (asignar a cliente)
+   ↓
+5. Agregar Productos al Pedido
+   ↓ (Stock se actualiza automáticamente)
+6. Cambiar estado a "en proceso"
+   ↓
+7. Registrar entrega
+   ↓
+8. Ver historial de entregas del cliente
+```
+
+---
+
+## 🔒 CREDENCIALES
+
+### Base de Datos
+- **Usuario:** root
+- **Contraseña:** (la que configuraste)
+- **Base de Datos:** gestion_inventarios
+- **Puerto:** 3306
+
+### Aplicación Web
+- **Usuario demo:** admin
+- **Contraseña demo:** 123456
+
+---
+
+## ✨ CARACTERÍSTICAS ESPECIALES
+
+### ⭐ Actualización Automática de Stock
+Al crear un detalle de pedido:
+1. Se valida que haya stock
+2. Se disminuye automáticamente
+3. Si hay error, se deshace la transacción
+
+### ⭐ Consulta de Entregas por Cliente
+Endpoint especial: `GET /api/historial-entregas/cliente/{idCliente}`
+
+### ⭐ Panel de Estadísticas
+Dashboard muestra en tiempo real:
+- Total de productos
+- Total de pedidos
+- Total de clientes
+- Total de proveedores
+
+---
+
+## 🧪 PRUEBA RÁPIDA
+
+Después de desplegar, haz esto para verificar:
+
+1. **Login:** admin / 123456
+2. **Crea un Proveedor:** "Proveedor Test"
+3. **Crea un Producto:** "Producto Test" (stock 50)
+4. **Crea un Cliente:** "Cliente Test"
+5. **Crea un Pedido:** para "Cliente Test"
+6. **Agrega Producto:** cantidad 10
+7. **Verifica:** El stock debe ser 40 ahora
+8. **Cheque Dashboard:** Estadísticas actualizadas
+
+✅ Si todo funciona, el proyecto está OK
+
+---
+
+## 📞 ERRORES COMUNES
+
+| Error | Solución |
+|-------|----------|
+| MySQL Connection refused | Verifica que MySQL está corriendo |
+| 404 Not Found | URL debe ser `http://localhost:8080/GestionInventarios/` |
+| BUILD FAILURE | Ejecuta `mvn clean install` nuevamente |
+| Stock no se actualiza | Verifica que el detalle se agregó correctamente |
+| No ve datos | Verifica que la BD está poblada con datos iniciales |
+
+---
+
+## 📋 CHECKLIST ANTES DE ENTREGAR
+
+- [ ] Base de datos creada con 6 tablas
+- [ ] Proyecto compila sin errores
+- [ ] Login funciona
+- [ ] Puedo crear productos
+- [ ] Puedo crear pedidos
+- [ ] Stock se actualiza automáticamente
+- [ ] Historial de entregas funciona
+- [ ] Documentación está completa
+- [ ] Video en YouTube está listo
+
+---
+
+## 🎥 PRÓXIMAS ACCIONES
+
+1. **Lee INICIO_RAPIDO.md** para instalación detallada
+2. **Ejecuta los pasos** de instalación
+3. **Realiza las pruebas** indicadas
+4. **Completa el CHECKLIST_VERIFICACION.md**
+5. **Graba el video** de demostración
+6. **Entrega** con toda la documentación
+
+---
+
+## 📞 VARIABLES DE ENTORNO (IMPORTANTE)
+
+Asegúrate de configurar:
+```
+JAVA_HOME = C:\Program Files\Java\jdk-21
+M2_HOME = C:\Maven\apache-maven-3.9.x
+PATH = %JAVA_HOME%\bin;%M2_HOME%\bin;
+```
+
+---
+
+## 🎓 DATOS IMPORTANTES
+
+- **Lenguaje:** Java 21+
+- **Framework:** Jakarta EE 10
+- **ORM:** Hibernate 6.2
+- **API REST:** Jersey 3.1
+- **BD:** MySQL 8.0+
+- **Servidor:** Tomcat 10+
+- **Máximo grupo:** 2 estudiantes
+- **Tiempo:** 4 horas para parcial
+
+---
+
+## ✅ STATUS DEL PROYECTO
+
+- ✅ Estructura creada
+- ✅ Entidades definidas
+- ✅ DAOs implementados
+- ✅ Services implementados
+- ✅ Controllers REST implementados
+- ✅ Frontend HTML/CSS/JS
+- ✅ BD script SQL
+- ✅ Documentación completa
+- ✅ **LISTO PARA USAR**
+
+---
+
+## 🚀 SIGUIENTE PASO
+
+**→ Abre INICIO_RAPIDO.md para empezar la instalación**
+
+---
+
+**Creado:** Abril 2024  
+**Versión:** 1.0 - Completa y Funcional  
+**¡Buena suerte con tu proyecto! 🎉**

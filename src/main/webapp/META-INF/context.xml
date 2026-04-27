@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Context debug="0" docBase="GestionInventarios" path="/GestionInventarios" reloadable="true">
+  <!-- 
+    Configuración del contexto de Tomcat para GestionInventarios
+    
+    Parámetros:
+    - path: Ruta de acceso a la aplicación
+    - docBase: Nombre de la carpeta o archivo WAR
+    - debug: Nivel de debug (0 = sin debug, útil para producción)
+    - reloadable: Recargar automáticamente en cambios (true para desarrollo)
+    -->
+  <!-- Recursos de la aplicación -->
+  <Resources cacheMaxSize="100000" cachingAllowed="true"/>
+  <!-- Configuración de sesiones -->
+  <SessionCookiePath>/GestionInventarios</SessionCookiePath>
+  <!-- Permite cambios en tiempo real (desarrollo) -->
+  <JarScanner scanManifest="false"/>
+</Context>

@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="3.0"
+             xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd">
+    
+    <!-- Unidad de persistencia para el Sistema de Gestión de Inventarios -->
+    <persistence-unit name="gestioninventarioPU" transaction-type="RESOURCE_LOCAL">
+        
+        <!-- Proveedor JPA: Hibernate -->
+        <provider>org.hibernate.jpa.HibernateJpaProvider</provider>
+        
+        <!-- Entidades JPA -->
+        <class>com.mycompany.gestioninventario.model.entity.Producto</class>
+        <class>com.mycompany.gestioninventario.model.entity.Proveedor</class>
+        <class>com.mycompany.gestioninventario.model.entity.Cliente</class>
+        <class>com.mycompany.gestioninventario.model.entity.Pedido</class>
+        <class>com.mycompany.gestioninventario.model.entity.DetallePedido</class>
+        <class>com.mycompany.gestioninventario.model.entity.HistorialEntrega</class>
+        
+        <!-- Auto-descubrimiento de entidades (opcional) -->
+        <exclude-unlisted-classes>false</exclude-unlisted-classes>
+        
+        <properties>
+            <!-- ===== CONFIGURACIÓN DE CONEXIÓN JDBC ===== -->
+            <!-- Driver JDBC para MySQL -->
+            <property name="jakarta.persistence.jdbc.driver" value="com.mysql.cj.jdbc.Driver"/>
+            
+            <!-- URL de conexión a MySQL
+                 - localhost:3306 = servidor local, puerto predeterminado
+                 - gestioninventarios = nombre de la base de datos
+                 - useSSL=false = desabilita SSL (para desarrollo)
+                 - serverTimezone=UTC = zona horaria
+                 - allowPublicKeyRetrieval=true = permite autenticación con clave pública
+            -->
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:mysql://localhost:3306/gestioninventarios?useSSL=false&amp;serverTimezone=UTC&amp;allowPublicKeyRetrieval=true"/>
+            
+            <!-- Credenciales de base de datos -->
+            <property name="jakarta.persistence.jdbc.user" value="root"/>
+            <property name="jakarta.persistence.jdbc.password" value=""/>
+            
+            <!-- ===== CONFIGURACIÓN DE HIBERNATE ===== -->
+            <!-- Dialecto para MySQL 8.0+ -->
+            <property name="hibernate.dialect" value="org.hibernate.dialect.MySQL8Dialect"/>
+            
+            <!-- Estrategia de generación de DDL (tablas)
+                 - create: crea nuevas tablas (borra las existentes)
+                 - create-drop: crea tablas y las elimina al cerrar
+                 - update: actualiza las tablas existentes (RECOMENDADO para desarrollo)
+                 - validate: solo valida sin hacer cambios
+            -->
+            <property name="hibernate.hbm2ddl.auto" value="update"/>
+            
+            <!-- Mostrar SQL ejecutado en los logs (útil para debugging) -->
+            <property name="hibernate.show_sql" value="false"/>
+            
+            <!-- Formatear SQL para mejor legibilidad en logs -->
+            <property name="hibernate.format_sql" value="true"/>
+            
+            <!-- Mostrar comentarios SQL en los logs -->
+            <property name="hibernate.use_sql_comments" value="true"/>
+            
+            <!-- ===== POOL DE CONEXIONES (C3P0) ===== -->
+            <!-- Tamaño mínimo de conexiones en el pool -->
+            <property name="hibernate.c3p0.min_size" value="5"/>
+            
+            <!-- Tamaño máximo de conexiones en el pool -->
+            <property name="hibernate.c3p0.max_size" value="20"/>
+            
+            <!-- Tiempo máximo de inactividad antes de cerrar conexión (segundos) -->
+            <property name="hibernate.c3p0.timeout" value="300"/>
+            
+            <!-- Número máximo de prepared statements en cache -->
+            <property name="hibernate.c3p0.max_statements" value="50"/>
+            
+            <!-- Período de prueba de conexiones inactivas (segundos) -->
+            <property name="hibernate.c3p0.idle_test_period" value="3000"/>
+            
+            <!-- ===== CONFIGURACIÓN ADICIONAL ===== -->
+            <!-- Modo de validación de Bean (none = deshabilitado) -->
+            <property name="jakarta.persistence.validation.mode" value="none"/>
+            
+            <!-- Tamaño de batch para inserciones/actualizaciones -->
+            <property name="hibernate.jdbc.batch_size" value="20"/>
+            
+            <!-- Mejora en el rendimiento de consultas -->
+            <property name="hibernate.default_batch_fetch_size" value="16"/>
+            
+            <!-- Permitir actualización de columnas NULL -->
+            <property name="hibernate.jdbc.batch_versioned_data" value="true"/>
+        </properties>
+    </persistence-unit>
+</persistence>

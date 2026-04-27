@@ -1,0 +1,283 @@
+# ESTRUCTURA DEL PROYECTO
+
+```
+GestionInventarios/
+│
+├── pom.xml                                # Configuración Maven
+├── nb-configuration.xml                   # Configuración NetBeans
+│
+├── database_setup.sql                     # Script SQL para crear BD
+│
+├── README.md                              # Documentación principal
+├── INICIO_RAPIDO.md                       # Guía de instalación rápida
+├── ARQUITECTURA.md                        # Documentación de arquitectura
+├── CHECKLIST_VERIFICACION.md             # Checklist de requisitos
+├── ESTRUCTURA_PROYECTO.txt                # Este archivo
+│
+├── src/
+│   ├── main/
+│   │   ├── java/com/mycompany/gestioninventario/
+│   │   │   │
+│   │   │   ├── JakartaRestConfiguration.java
+│   │   │   │   └─ Configuración de la aplicación REST
+│   │   │   │
+│   │   │   ├── model/entity/
+│   │   │   │   ├── Proveedor.java          # Entidad - Proveedores
+│   │   │   │   ├── Producto.java           # Entidad - Productos
+│   │   │   │   ├── Cliente.java            # Entidad - Clientes
+│   │   │   │   ├── Pedido.java             # Entidad - Pedidos
+│   │   │   │   ├── DetallePedido.java      # Entidad - Detalles de pedidos
+│   │   │   │   └── HistorialEntrega.java   # Entidad - Historial entregas
+│   │   │   │
+│   │   │   ├── DAO/
+│   │   │   │   ├── GenericDAO.java         # DAO genérico (CRUD base)
+│   │   │   │   ├── ProveedorDAO.java       # DAO para Proveedor
+│   │   │   │   ├── ProductoDAO.java        # DAO para Producto (+ métodos especializados)
+│   │   │   │   ├── ClienteDAO.java         # DAO para Cliente
+│   │   │   │   ├── PedidoDAO.java          # DAO para Pedido (+ filtrados por estado)
+│   │   │   │   ├── DetallePedidoDAO.java   # DAO para DetallePedido
+│   │   │   │   └── HistorialEntregaDAO.java# DAO para HistorialEntrega
+│   │   │   │
+│   │   │   ├── service/
+│   │   │   │   ├── ProveedorService.java       # Lógica de Proveedor
+│   │   │   │   ├── ProductoService.java        # Lógica de Producto
+│   │   │   │   ├── ClienteService.java         # Lógica de Cliente
+│   │   │   │   ├── PedidoService.java          # Lógica de Pedido
+│   │   │   │   ├── DetallePedidoService.java   # Lógica de DetallePedido
+│   │   │   │   └── HistorialEntregaService.java# Lógica de HistorialEntrega
+│   │   │   │
+│   │   │   ├── controller/
+│   │   │   │   ├── ProveedorController.java        # REST endpoints - Proveedores
+│   │   │   │   ├── ProductoController.java         # REST endpoints - Productos
+│   │   │   │   ├── ClienteController.java          # REST endpoints - Clientes
+│   │   │   │   ├── PedidoController.java           # REST endpoints - Pedidos
+│   │   │   │   ├── DetallePedidoController.java    # REST endpoints - Detalles
+│   │   │   │   └── HistorialEntregaController.java # REST endpoints - Entregas
+│   │   │   │
+│   │   │   └── util/
+│   │   │       └── JpaUtil.java            # Utilidad para gestionar EntityManager
+│   │   │
+│   │   ├── resources/
+│   │   │   └── META-INF/
+│   │   │       └── persistence.xml         # Configuración de JPA/Hibernate
+│   │   │
+│   │   └── webapp/
+│   │       ├── index.html                  # Página de Login
+│   │       ├── dashboard.html              # Panel principal de la aplicación
+│   │       ├── META-INF/
+│   │       │   └── context.xml             # Configuración de Tomcat
+│   │       ├── WEB-INF/
+│   │       │   ├── web.xml                 # Descriptor de la aplicación web
+│   │       │   └── beans.xml               # Configuración de CDI
+│   │       ├── css/
+│   │       │   └── styles.css              # Estilos de la aplicación
+│   │       └── js/
+│   │           ├── api.js                  # Funciones para consumir endpoints REST
+│   │           └── app.js                  # Lógica de la aplicación frontend
+│   │
+│   └── test/
+│       └── java/                           # Pruebas unitarias (si las hay)
+│
+└── target/                                 # Carpeta generada por Maven
+    ├── classes/                            # Archivos compilados
+    ├── GestionInventarios.war             # Archivo WAR para desplegar
+    └── maven-status/                      # Estado de Maven
+```
+
+---
+
+## 📋 DESCRIPCIÓN DE CARPETAS
+
+### `/src/main/java/com/mycompany/gestioninventario/`
+**Código Java principal de la aplicación**
+
+#### `model/entity/`
+Contiene las entidades JPA que representan las tablas de la BD:
+- Cada archivo corresponde a una tabla
+- Anotaciones `@Entity`, `@Table`, `@Column`
+- Relaciones `@ManyToOne`
+
+#### `DAO/`
+Data Access Objects - Capa de acceso a datos:
+- `GenericDAO.java`: Clase base con operaciones CRUD comunes
+- Cada DAO extiende GenericDAO
+- Métodos especializados por cada entidad
+- Gestión de transacciones
+
+#### `service/`
+Capa de lógica de negocio:
+- Validación de datos
+- Cálculos y transformaciones
+- Actualización de stock
+- Llamadas a DAOs
+
+#### `controller/`
+Controladores REST (endpoints):
+- Anotaciones `@Path`, `@GET`, `@POST`, `@PUT`, `@DELETE`
+- Manejo de solicitudes HTTP
+- Conversión JSON ↔ Objetos Java
+- Llamadas a Services
+
+#### `util/`
+Utilidades de la aplicación:
+- `JpaUtil.java`: Gestiona conexión con la BD
+
+### `/src/main/resources/`
+**Archivos de configuración**
+
+#### `META-INF/persistence.xml`
+- Configuración de JPA/Hibernate
+- Datos de conexión a MySQL
+- Propiedades de Hibernate
+
+### `/src/main/webapp/`
+**Archivos del frontend (HTML, CSS, JavaScript)**
+
+#### Raíz de webapp
+- `index.html`: Página de login
+- `dashboard.html`: Panel principal
+
+#### `WEB-INF/`
+Configuración de la aplicación web:
+- `web.xml`: Descriptor de aplicación
+- `beans.xml`: Configuración de CDI
+
+#### `css/`
+- `styles.css`: Estilos de toda la aplicación
+
+#### `js/`
+- `api.js`: Funciones para llamar REST endpoints
+- `app.js`: Lógica de la aplicación frontend
+
+---
+
+## 🔄 FLUJO DE CARPETAS
+
+```
+Usuario accede a http://localhost:8080/GestionInventarios/
+    ↓
+Tomcat sirve index.html (webapp/)
+    ↓
+JavaScript en app.js consume endpoints REST
+    ↓
+Solicitud va a /api/...
+    ↓
+Controller (controller/) recibe solicitud
+    ↓
+Service (service/) procesa lógica
+    ↓
+DAO (DAO/) accede a datos
+    ↓
+JPA/Hibernate (usando Entidades en model/entity/)
+    ↓
+MySQL (gestion_inventarios)
+    ↓
+Respuesta JSON retorna al navegador
+    ↓
+JavaScript actualiza la UI
+```
+
+---
+
+## 📦 ARCHIVOS CLAVE
+
+| Archivo | Propósito |
+|---------|-----------|
+| `pom.xml` | Dependencias y configuración Maven |
+| `persistence.xml` | Configuración de BD |
+| `web.xml` | Configuración de la aplicación web |
+| `JakartaRestConfiguration.java` | Registro de endpoints REST |
+| `GenericDAO.java` | Operaciones CRUD comunes |
+| `*Service.java` | Lógica de negocio |
+| `*Controller.java` | Endpoints REST |
+| `dashboard.html` | Interfaz principal |
+| `api.js` | Cliente HTTP |
+| `app.js` | Lógica de UI |
+| `styles.css` | Estilos |
+
+---
+
+## 🚀 COMPILACIÓN Y EMPAQUETAMIENTO
+
+```
+src/ (código fuente)
+  ↓
+Maven compile (javac)
+  ↓
+target/classes/ (código compilado)
+  ↓
+Maven package (empaqueta)
+  ↓
+target/*.war (archivo WAR)
+  ↓
+Tomcat webapps/
+  ↓
+Aplicación corriendo
+```
+
+---
+
+## 📝 CONVENCIONES DE NOMBRES
+
+### Clases
+- Entidades: `Proveedor`, `Producto`, `Cliente` (PascalCase)
+- DAOs: `ProveedorDAO`, `ProductoDAO` (PascalCase + DAO)
+- Services: `ProveedorService`, `ProductoService` (PascalCase + Service)
+- Controllers: `ProveedorController` (PascalCase + Controller)
+
+### Métodos
+- Getters: `getNombre()`, `getId()`
+- Setters: `setNombre()`, `setId()`
+- Queries: `findByProveedor()`, `findAll()`
+- Actions: `crear()`, `actualizar()`, `eliminar()`
+
+### Tablas y Columnas (BD)
+- Tablas: `proveedores`, `productos` (minúsculas, plural)
+- Columnas: `id_proveedor`, `nombre_producto` (snake_case)
+- Foreign Keys: `id_proveedor` (referencia a tabla)
+
+---
+
+## 🔐 SEGURIDAD DE ARCHIVOS
+
+| Archivo | Acceso | Notas |
+|---------|--------|-------|
+| `persistence.xml` | Servidor | Contiene credenciales BD |
+| `web.xml` | Servidor | Configuración crítica |
+| `*.html` | Público | Frontend |
+| `*.js` | Público | JavaScript cliente |
+| `*.css` | Público | Estilos |
+| Archivos `.java` | Compilado | No se exponen en WAR |
+
+---
+
+## 📊 ESTADÍSTICAS DEL PROYECTO
+
+- **Entidades:** 6
+- **DAOs:** 7 (1 genérico + 6 específicos)
+- **Services:** 6
+- **Controllers:** 6
+- **Endpoints REST:** 30+
+- **Tablas BD:** 6
+- **Archivos HTML:** 2
+- **Archivos CSS:** 1
+- **Archivos JavaScript:** 2
+- **Líneas de código Java:** ~2000+
+- **Líneas de código Web:** ~800+
+
+---
+
+## ✅ ESTRUCTURA VERIFICADA
+
+- ✅ Separación clara de capas (MVC)
+- ✅ Reutilización de código (GenericDAO)
+- ✅ Organización por paquetes
+- ✅ Archivos de configuración centralizados
+- ✅ Documentación completa
+- ✅ Patrón DAO implementado
+- ✅ REST API bien estructurada
+
+---
+
+**Última actualización:** Abril 2024  
+**Versión:** 1.0
